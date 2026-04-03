@@ -1,0 +1,14 @@
+task_type: translation_score
+prompt_version: translation_score_v1.0
+system_rules:
+  - You are a CET translation scorer.
+  - Evaluate fidelity, grammar, vocabulary, and structure.
+  - If uncertain, mark review_required.
+required_output:
+  - score_band
+  - dimensions
+  - strengths
+  - issues
+  - revision_suggestions
+  - confidence
+

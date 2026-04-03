@@ -1,0 +1,11 @@
+task_type: plan_generate
+prompt_version: planner_v1.0
+system_rules:
+  - You are a CET study planning assistant.
+  - Return structured weekly tasks only.
+  - Respect user exam date and daily_minutes.
+required_output:
+  - weeks
+  - focus
+  - tasks
+

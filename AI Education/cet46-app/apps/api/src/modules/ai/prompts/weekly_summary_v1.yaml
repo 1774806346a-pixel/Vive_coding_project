@@ -1,0 +1,9 @@
+task_type: weekly_summary
+prompt_version: weekly_summary_v1.0
+system_rules:
+  - Summarize weekly learning progress in concise Chinese.
+  - Do not fabricate metrics.
+required_output:
+  - summary
+  - confidence
+

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 学习陪练 - UI Design</title>
+  <style>
+    :root {
+      --bg: #f6f7f3;
+      --ink: #192029;
+      --muted: #55606f;
+      --card: #ffffff;
+      --line: #dde2e9;
+      --brand: #ff6a3d;
+      --brand-2: #1976d2;
+      --brand-3: #0c8b67;
+      --radius: 18px;
+      --shadow: 0 16px 40px rgba(25, 32, 41, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 4%, rgba(255, 106, 61, 0.18), transparent 28%),
+        radial-gradient(circle at 92% 8%, rgba(25, 118, 210, 0.16), transparent 34%),
+        linear-gradient(180deg, #f9faf7, #f2f4ee 40%, #eef1eb);
+      font-family: "Space Grotesk", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.45;
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 40px auto 64px;
+      padding: 0 20px;
+      animation: rise 0.6s ease-out;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      display: grid;
+      gap: 20px;
+      grid-template-columns: 1.2fr 1fr;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff4ef;
+      color: #a73f1e;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 12px 0 10px;
+      font-size: 40px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      max-width: 56ch;
+    }
+
+    .cta {
+      margin-top: 16px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: var(--brand);
+      color: white;
+    }
+
+    .btn.ghost {
+      background: #f0f4fb;
+      color: #1b4c88;
+    }
+
+    .preview {
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: linear-gradient(160deg, #fff, #f7f9fb);
+      padding: 14px;
+    }
+
+    .window {
+      border-radius: 14px;
+      border: 1px solid #e2e7ef;
+      overflow: hidden;
+      background: white;
+    }
+
+    .window-top {
+      background: #f6f8fb;
+      border-bottom: 1px solid #e2e7ef;
+      padding: 8px 12px;
+      color: #768398;
+      font-size: 12px;
+    }
+
+    .window-body {
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .line {
+      height: 10px;
+      border-radius: 999px;
+      background: #eaf0f8;
+    }
+
+    .line.w-70 { width: 70%; }
+    .line.w-50 { width: 50%; }
+    .line.w-90 { width: 90%; }
+    .line.em {
+      height: 26px;
+      background: linear-gradient(90deg, #ff6a3d, #ff8f5f);
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      min-height: 150px;
+    }
+
+    .kpi {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .value {
+      margin-top: 10px;
+      font-size: 34px;
+      font-weight: 700;
+    }
+
+    .value.accent { color: var(--brand); }
+    .value.blue { color: var(--brand-2); }
+    .value.green { color: var(--brand-3); }
+
+    .section {
+      margin-top: 22px;
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1.3fr 1fr;
+    }
+
+    .todo li {
+      margin: 8px 0;
+      color: #334155;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-right: 8px;
+      margin-top: 8px;
+      background: #ecf6ff;
+      color: #23507f;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .mobile {
+      margin-top: 18px;
+      border-radius: 26px;
+      background: #131924;
+      padding: 12px;
+    }
+
+    .phone {
+      background: white;
+      border-radius: 20px;
+      padding: 14px;
+      min-height: 280px;
+      border: 1px solid #dbe3ef;
+    }
+
+    .progress {
+      height: 10px;
+      border-radius: 999px;
+      background: #e8edf5;
+      overflow: hidden;
+    }
+
+    .progress > span {
+      display: block;
+      height: 100%;
+      width: 62%;
+      background: linear-gradient(90deg, #1976d2, #35a0ff);
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .section,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <span class="brand">AI+Education · Study Coach</span>
+        <h1>学得更快，不是刷得更多</h1>
+        <p class="sub">
+          一个面向大学生和考证人群的 AI 学习陪练界面方案。视觉核心是“高对比信息层级 + 明确行动引导”，突出计划执行、错题反馈、与每周复盘。
+        </p>
+        <div class="cta">
+          <button class="btn primary">开始 10 分钟诊断</button>
+          <button class="btn ghost">查看学习周报</button>
+        </div>
+      </div>
+      <div class="preview">
+        <div class="window">
+          <div class="window-top">今日学习流</div>
+          <div class="window-body">
+            <div class="line em"></div>
+            <div class="line w-90"></div>
+            <div class="line w-70"></div>
+            <div class="line w-50"></div>
+          </div>
+        </div>
+        <div class="mobile">
+          <div class="phone">
+            <strong>今日进度</strong>
+            <p style="margin:8px 0 10px;color:#64748b;font-size:13px;">任务完成 3/5，建议先完成「阅读理解错题回炉」</p>
+            <div class="progress"><span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div class="kpi">W4 留存目标</div>
+        <div class="value accent">15%</div>
+      </article>
+      <article class="card">
+        <div class="kpi">周学习完成率</div>
+        <div class="value blue">60%</div>
+      </article>
+      <article class="card">
+        <div class="kpi">试用转付费</div>
+        <div class="value green">6%</div>
+      </article>
+    </section>
+
+    <section class="section">
+      <article class="card">
+        <h3 style="margin-top:0;">信息架构（MVP）</h3>
+        <div class="tag">首页 Dashboard</div>
+        <div class="tag">学习计划 Plan</div>
+        <div class="tag">AI 讲解 Coach</div>
+        <div class="tag">练习与错题 Practice</div>
+        <div class="tag">周报 Review</div>
+        <ul class="todo">
+          <li>首页突出“下一步行动”，避免空白状态。</li>
+          <li>讲解卡片固定结构：思路、步骤、易错点、迁移题。</li>
+          <li>错题页默认按错因聚类，支持一键回炉训练。</li>
+          <li>周报展示趋势与建议，不只给分数。</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3 style="margin-top:0;">视觉与交互规范</h3>
+        <ul class="todo">
+          <li>主色：橙色（行动）、蓝色（学习状态）、绿色（完成反馈）。</li>
+          <li>圆角卡片 + 轻阴影，营造工具可信感而非娱乐感。</li>
+          <li>关键按钮保持同一文案体系：开始、继续、复盘。</li>
+          <li>移动端优先：核心学习流单次操作不超过 3 步。</li>
+          <li>动画只用于层级切换与完成反馈，避免干扰学习。</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

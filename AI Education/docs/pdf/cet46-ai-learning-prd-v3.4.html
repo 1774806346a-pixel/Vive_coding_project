@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>cet46-ai-learning-prd</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 14mm 16mm 14mm;
+    }
+    :root {
+      color-scheme: light;
+      --fg: #18202a;
+      --muted: #586174;
+      --border: #d7dde6;
+      --accent: #0f4c81;
+      --bg-soft: #f6f8fb;
+      --code-bg: #0f1720;
+      --code-fg: #edf3fa;
+    }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--fg);
+      background: white;
+      line-height: 1.65;
+      font-size: 14px;
+    }
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    h1, h2, h3, h4 {
+      color: #0e2b4d;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    h1 {
+      font-size: 28px;
+      margin: 0 0 20px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+    }
+    h2 {
+      font-size: 21px;
+      margin-top: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 17px;
+      margin-top: 22px;
+    }
+    h4 {
+      font-size: 15px;
+      margin-top: 18px;
+    }
+    p, li {
+      widows: 3;
+      orphans: 3;
+    }
+    blockquote {
+      margin: 14px 0;
+      padding: 8px 14px;
+      border-left: 4px solid var(--accent);
+      background: var(--bg-soft);
+      color: var(--muted);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      table-layout: fixed;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      vertical-align: top;
+      word-break: break-word;
+    }
+    th {
+      background: var(--bg-soft);
+      text-align: left;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #eef3f8;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.94em;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px;
+      border-radius: 10px;
+      overflow: auto;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    ul, ol {
+      padding-left: 22px;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .mermaid {
+      margin: 18px 0 24px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: white;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+  </style>
+</head>
+<body>
+  <main id="content"></main>
+  <script id="md-source" type="text/plain">"# AI 英语四/六级学习产品 PRD\n\n**文档版本**: v3.0  \n**更新日期**: 2026-04-01  \n**状态**: Draft for implementation rewrite  \n**适用范围**: 学生端 MVP + 学校端能力预留  \n\n> 本版 PRD 先解决“为什么值得做、为什么我们有机会赢、怎么做不会漂移”三个问题，再作为 implementation plan 的唯一上游约束。\n\n<a id=\"toc\"></a>\n## 0. 阅读导航\n\n### 0.1 文档阅读路径\n1. 先看 [1. 业务背景以及目标](#sec-1) 和 [2. 竞品分析](#sec-2)，确认为什么值得做。\n2. 再看 [3. 产品方案](#sec-3) 和 [4. 本期需求清单](#sec-4)，确认产品范围与主链路。\n3. 接着看 [5. 详细设计](#sec-5)、[6. 非功能性需求](#sec-6)、[7. 评估系统](#sec-7)，确认工程与 AI 约束。\n4. 最后看 [8. UI 原型与交互说明](#sec-8)、[9. 页面截图回写模板](#sec-9)、[10. 实施与上线门槛](#sec-10)，用于研发、设计、评审联动。\n\n### 0.2 可点击目录（TOC）\n- [1. 业务背景以及目标](#sec-1)\n- [2. 竞品分析](#sec-2)\n- [3. 产品方案](#sec-3)\n- [4. 本期需求清单](#sec-4)\n- [5. 详细设计](#sec-5)\n- [6. 非功能性需求](#sec-6)\n- [7. 评估系统](#sec-7)\n- [8. UI 原型与交互说明](#sec-8)\n- [9. 页面截图回写模板](#sec-9)\n- [10. 实施与上线门槛](#sec-10)\n- [11. 附录：最新外部参考](#sec-11)\n\n### 0.3 快速跳转\n- [MVP 主链路](#sec-3-5)\n- [关键 API 契约](#sec-5-3-api)\n- [评估系统](#sec-7)\n- [UI 原型页面清单](#sec-8-3)\n- [截图回写模板](#sec-9-2)\n\n<a id=\"sec-1\"></a>\n## 1. 业务背景以及目标\n\n### 1.1 行业背景以及当前痛点\n\n#### 行业背景\n1. 教育部于 `2025-01-19` 发布《教育强国建设规划纲要（2024—2035年）》，把教育数字化、科技支撑和高质量教育体系建设提升到国家战略层面。对 AI 教育产品来说，这不是短期热点，而是长期政策方向。\n2. 教育部于 `2025-03-28` 召开“国家教育数字化战略行动 2025 年部署会”，会议主题直接指向“人工智能与教育变革”。这意味着 AI 在教育中的价值判断已经从“是否值得试”转向“如何规模化、规范化落地”。\n3. 教育部于 `2025-05-16` 发布《中国智慧教育白皮书》，并启动国家教育数字化战略行动 2.0，说明 AI+教育已经进入平台化、体系化推进阶段。\n4. 教育部于 `2026-03-31` 召开国家教育数字化战略行动 2026 年部署会，强调“全面深入推动人工智能+教育”。这是截至 `2026-04-01` 最近的政策信号，可作为“Why Now”的最新依据。\n5. 中国教育考试网于 `2026-03-06` 发布 2026 年上半年 CET 报名通知，CET-4/6 笔试时间为 `2026-06-13`。CET 仍是高频、目标明确、时间窗口集中的标准化考试场景，非常适合做阶段性 AI 备考闭环。\n\n#### 当前痛点\n\n**学生侧**\n1. 现有英语学习产品多偏词汇训练、题库练习或泛 AI 问答，缺少“目标 -> 计划 -> 练习 -> 反馈 -> 复练 -> 复盘”的完整提分闭环。\n2. 写作与翻译是学生最需要高质量反馈的环节，但市场上多数产品停留在纠错、润色或一次性打分，难以把反馈转化为下一步可执行动作。\n3. 备考高峰期时间稀缺，学生真正需要的是“现在先做什么最提分”，而不是无限聊天。\n\n**学校侧**\n1. 教师在作文批改、班级薄弱点分析和个性化反馈上成本高、标准不一致。\n2. 学校在采购或试点 AI 教学工具时，更关注可审计、可灰度、可回退、可追责，而不仅是模型看起来聪明。\n\n**供给侧**\n1. 词汇类产品强在习惯养成，作文批改类产品强在单点效率，但很少有产品同时覆盖计划、练习、解释、评分和评估闭环。\n2. 很多 AI 教育产品把“有 AI”当亮点，但没有把低置信度、badcase、成本、人工复核做成完整系统。\n\n### 1.2 产品目标以及 KPI\n\n#### 产品目标\n1. 面向 CET-4/6 学生，交付一套以提分为导向的 AI 学习 MVP，核心闭环为：设目标 -> 生成学习计划 -> 做题 -> Practice 内联 AI 解释 -> 写作/翻译评分 -> 周报复盘。\n2. 面向未来学校场景，在 V1 就完成租户隔离、审计、低置信度复核入口和班级聚合能力的底层预留。\n3. 将 AI 能力定义为“受控、可评估、可回退”的学习基础设施，而不是纯聊天体验。\n\n#### 核心 KPI\n\n| 类别 | 指标 | 目标 |\n|------|------|------|\n| 留存 | D7 Retention | `>= 25%` |\n| 留存 | W4 Retention | `>= 15%` |\n| 学习行为 | 练习完成率 | `>= 55%` |\n| 质量体验 | 评分满意度 | `>= 4.0 / 5` |\n| AI 质量 | 写作/翻译评分与人工参考分 MAE | `<= 1.0 分档` |\n| AI 质量 | 结构化输出字段完整率 | `>= 99%` |\n| 性能 | 普通讲解 P75 | `< 3s` |\n| 性能 | 写作评分同步完成 P75 | `< 5s`，超时自动异步 |\n| 可用性 | 核心 API 可用率 | `>= 99.5%` |\n| 风险控制 | 低置信度触发率 | `5% - 20%` |\n\n---\n\n<a id=\"sec-2\"></a>\n## 2. 竞品分析\n\n### 2.1 竞品概览\n\n| 竞品 | 官方公开能力 | 强项 | 局限 |\n|------|--------------|------|------|\n| 有道 AI / 有道智云教育能力 | 官方公开英文作文批改、题目识别切分、精品题库、AI 口语老师、私有化部署方案 | 能力广、平台型强、ToB/ToC 都可承接 | 能力面宽，但不天然聚焦 CET 提分闭环 |\n| 批改网 | 官方公开“秒批作文”，给出分数、总评、按句点评、教师班级管理 | 写作批改单点强、教师工作流成熟 | 偏作文批改平台，不覆盖完整备考闭环 |\n| 扇贝 | 官方强调深度融合 AI 的备考型智能学习平台，支持 AI 路径规划、任务精简、场景化训练，覆盖四六级等考试 | 备考节奏和学习规划强 | 核心偏词汇与训练节奏，不是评分与反馈系统 |\n| 百词斩 | 官方首页仍聚焦背单词与英语学习大众产品 | 用户规模大，词汇学习心智强 | 更偏词汇工具，不是 CET 写作/翻译反馈平台 |\n\n### 2.2 差异化定位\n\n#### 我们不做什么\n1. 不做泛英语 AI 助手。\n2. 不做单点词汇产品。\n3. 不做只给分不解释的作文批改器。\n\n#### 我们要做什么\n1. **做 CET 强场景化闭环提分系统**  \n   围绕 CET-4/6 的考试节奏、题型、评分标准和高峰时间窗口设计产品，而不是做泛化英语工具。\n2. **做可执行反馈，不只做内容生成**  \n   每次讲解和评分都要回到“下一步怎么练”，让反馈驱动复练和进步感。\n3. **做可评估 AI 系统，不只做 AI 功能展示**  \n   所有关键 AI 输出都必须可评估、可降级、可申诉、可回放、可进入 badcase 闭环。\n4. **做未来学校可接入的学习底座**  \n   即便 V1 不交付学校后台，底层也要兼容租户隔离、审计、班级统计和教师复核。\n\n#### 核心竞争力总结\n我们的核心竞争力不是“某一个模型更强”，而是以下组合：\n1. `CET 强场景化`\n2. `目标驱动的学习闭环`\n3. `写作/翻译评分 + 错题讲解的双高价值反馈`\n4. `可观测、可评估、可复核的 AI 质量系统`\n\n---\n\n<a id=\"sec-3\"></a>\n## 3. 产品方案\n\n### 3.1 产品定义\n\n**一句话定义**：一个面向 CET-4/6 备考的 AI 学习系统，用结构化计划、题型练习、Practice 内联 AI 解释、写作/翻译评分和周报复盘帮助学生更高效提分。\n\n**核心闭环**\n1. 用户设定考试目标与时间。\n2. 系统生成学习计划。\n3. 用户完成题目练习和作文提交。\n4. AI 输出讲解或评分。\n5. 系统识别薄弱点并安排复练。\n6. 周报和纠错反馈进入持续迭代。\n\n### 3.2 系统架构\n\n```mermaid\nflowchart LR\n    A[Student App / Web] --> B[API Gateway]\n    B --> C[Auth & Profile]\n    B --> D[Learning Service]\n    B --> E[Practice Service]\n    B --> F[Assessment Service]\n    D --> G[AI Orchestrator]\n    E --> G\n    F --> G\n    G --> H[Model Gateway]\n    G --> I[Retrieval Service]\n    G --> J[Safety Service]\n    G --> K[Evaluation Service]\n    C --> L[(PostgreSQL)]\n    D --> L\n    E --> L\n    F --> L\n    G --> L\n    G --> M[(Redis / Queue)]\n    G --> N[(Object Storage)]\n    G --> O[(Metrics / Logs / Audit)]\n```\n\n#### 架构说明\n1. 采用模块化单体 + 独立 AI 能力层，而不是一开始就拆微服务。\n2. 计划、练习、评分、讲解统一经过 AI Orchestrator，避免 prompt、路由和评估规则分散在业务模块里。\n3. 长耗时任务通过队列异步化，保证主链路可控。\n\n### 3.3 功能地图\n\n```mermaid\ngraph TD\n    A[CET46 AI Learning MVP] --> B[学习目标]\n    A --> C[练习系统]\n    A --> D[AI反馈]\n    A --> E[学习复盘]\n    A --> F[质量闭环]\n\n    B --> B1[考试目标设置]\n    B --> B2[4周学习计划]\n\n    C --> C1[题库查询]\n    C --> C2[客观题作答]\n    C --> C3[错题本]\n\n    D --> D1[错题讲解]\n    D --> D2[追问]\n    D --> D3[写作评分]\n    D --> D4[翻译评分]\n\n    E --> E1[周报]\n    E --> E2[薄弱点标签]\n    E --> E3[复练建议]\n\n    F --> F1[低置信度识别]\n    F --> F2[用户纠错反馈]\n    F --> F3[离线评测集]\n    F --> F4[badcase回流]\n```\n\n### 3.4 信息架构与页面地图\n<a id=\"sec-3-4\"></a>\n\n```mermaid\nflowchart TD\n    A[登录 / 注册] --> B[目标设置]\n    B --> C[学习计划总览]\n    C --> D[练习页]\n    D --> E[Practice 内联 AI 解释为主（独立页调试/备用入口）]\n    D --> F[写作提交页]\n    F --> G[评分结果页]\n    C --> H[周报页]\n    G --> H\n```\n\n页面层级说明：\n1. `登录 / 注册` 是唯一公开入口。\n2. `目标设置` 是首次进入系统后的前置页面。\n3. `学习计划总览` 是学生端核心中枢页，向练习、写作、周报分发。\n4. `Practice` 内联 AI 解释承担高价值反馈，独立页降级为调试/备用入口；`评分结果页` 仍负责写作/翻译结构化反馈。\n\n### 3.5 学生端 MVP 主流程\n<a id=\"sec-3-5\"></a>\n\n```mermaid\nsequenceDiagram\n    participant U as 学生\n    participant W as Web\n    participant A as API\n    participant AI as AI层\n\n    U->>W: 登录\n    W->>A: /auth/login\n    U->>W: 设置目标\n    W->>A: /profile/goal\n    U->>W: 生成计划\n    W->>A: /learning-plans/generate\n    U->>W: 做题并提交\n    W->>A: /questions + /question-attempts\n    U->>W: 请求 Practice 内联 AI 解释（有问题时自动降级至独立页）\n    W->>A: /ai/explanations\n    A->>AI: 编排 Practice 解释流\n    AI-->>A: 结构化解释（summary/steps/mistake_analysis/next_action）\n    U->>W: 提交写作\n    W->>A: /assessments/writing\n    A->>AI: 评分/评估\nAI-->>A: 评分结果\nU->>W: 查看周报\nW->>A: /dashboard/weekly-summary\n```\n\nPractice Inline 解释作为练习完成后的默认桥接，确保学生一边查看题目一边得到结构化反馈；遇到低置信度或需要人工调试时，才会引导到独立的 AI 解释辅助页作为调试/备用入口。\n\n---\n\n<a id=\"sec-4\"></a>\n## 4. 本期需求清单\n\n### 4.1 需求类别（MoSCoW 优先级）\n\n| 优先级 | 需求 | 说明 |\n|--------|------|------|\n| Must | 注册、登录、当前用户信息 | 个性化学习的前置能力 |\n| Must | 考试目标设置 | 计划生成与学习节奏的前置条件 |\n| Must | 学习计划生成与读取 | MVP 主入口之一 |\n| Must | 题库查询、作答提交、错题本 | 练习主链路 |\n| Must | AI 错题讲解与追问 | 差异化体验核心 |\n| Must | 写作/翻译提交、异步评分、结果查询 | 高价值 AI 能力 |\n| Must | 低置信度、回退、审计、纠错反馈 | 没有这些就不是可控 AI 产品 |\n| Must | 周报基础统计 | 形成复盘闭环 |\n| Should | AI 周报总结 | 增强体验，但失败时不能阻断基础周报 |\n| Should | 模型路由灰度配置 | 上线和回滚需要 |\n| Should | 评测样本池构建脚本 | 支撑迭代质量 |\n| Should | 平台管理员质量看板 | 便于运营和排障 |\n| Could | 教师复核入口 | 学校版 V1.5 可考虑 |\n| Could | 班级维度薄弱点统计 | ToB 演进能力 |\n| Won't | 学校正式后台 | 本期不交付 |\n| Won't | 真人辅导/直播课 | 非 MVP 目标 |\n\n### 4.2 需求项 -> 页面ID 映射矩阵\n<a id=\"sec-4-2\"></a>\n\n| 页面ID | 页面名称 | 对应需求 | 对应 API |\n|---|---|---|---|\n| P01 | 登录 / 注册 | 注册、登录、当前用户信息 | `/auth/register` `/auth/login` `/auth/me` |\n| P02 | 目标设置 | 考试目标设置 | `/profile/goal` |\n| P03 | 学习计划总览 | 学习计划生成与读取 | `/learning-plans/generate` `/learning-plans/current` |\n| P04 | 练习页 | 题库查询、作答提交 | `/questions` `/question-attempts` |\n| P05 | Practice 内联 AI 解释（独立页调试/备用入口） | 错题讲解与追问 | `/ai/explanations` |\n| P06 | 写作提交页 | 写作/翻译提交 | `/assessments/writing` |\n| P07 | 评分结果页 | 结果查询、低置信度提示 | `/assessments/{assessment_id}` |\n| P08 | 周报页 | 周报基础统计 | `/dashboard/weekly-summary` |\n| P09 | 反馈纠错 | 用户纠错反馈 | `/feedback/ai-output` |\n\n---\n\n<a id=\"sec-5\"></a>\n## 5. 详细设计\n\n### 5.1 agent 角色与工作\n\n> 这里的 agent 不是前台产品人格，而是系统内部职责单元。可以是代码模块，也可以是模型任务角色。\n\n| Agent 角色 | 责任 | 输入 | 输出 |\n|------------|------|------|------|\n| Planner Agent | 生成 4 周学习计划 | 目标分、考试日期、每日时长、薄弱点 | 结构化学习计划 |\n| Explainer Agent | 生成错题讲解和追问回复 | 题目、标准解析、用户作答、追问 | `summary/steps/mistake_analysis/next_action` |\n| Scorer Agent | 写作/翻译结构化评分 | 原文、题目、rubric、few-shot 样例 | 分档、维度分、扣分点、建议 |\n| Evaluator Agent | 校验结构、低置信度、偏差 | AI 输出、规则、阈值 | `passed / review_required / failed` |\n| Safety Agent | 内容安全和学术诚信 | 输入输出文本、上下文 | `allow / rewrite / block` |\n| Review Assistant | 聚合用户申诉与 badcase | 用户反馈、评测结果、日志 | badcase 记录和修复建议 |\n\n### 5.2 prompt 设计规范\n\n#### Prompt 分层\n1. **System Prompt**：固定任务边界、角色、禁止事项、输出格式。\n2. **Task Prompt**：具体业务任务，如“CET6 写作评分”“客观题错因讲解”。\n3. **Runtime Context**：用户目标、题目、检索结果、rubric、few-shot 样例。\n\n#### Prompt 规范\n1. 所有核心 Prompt 必须版本化，命名规则：`{task_type}_v{major}.{minor}`。\n2. 核心评分任务必须要求 JSON 输出，字段与后端 Schema 一致。\n3. Prompt 中必须显式声明：\n   - 任务目标\n   - 可用上下文\n   - 不可越界行为\n   - 低置信度时的输出策略\n4. 禁止把用户原文、系统敏感字段、内部 trace 信息直接拼进可回显文本。\n\n#### AI讲解能力规格\n1. **触发条件**\n   - 学生完成客观题作答后，点击 `Ask For Explanation`\n   - 学生在讲解页输入追问问题\n2. **输入字段**\n   - `attempt_id`\n   - `question_id`\n   - `mode`\n   - `follow_up_question`\n   - 检索上下文：题目解析、考点说明、错因标签\n3. **输出字段**\n   - `explanation_id`\n   - `confidence`\n   - `summary`\n   - `steps`\n   - `mistake_analysis`\n   - `next_action`\n   - `degraded`\n4. **质量要求**\n   - 必须返回结构化结果，不能只返回自由文本\n   - `steps` 至少包含 2 步以上解释\n   - 解释必须与题目和错因相关，不能泛化成套话\n5. **低置信度与降级策略**\n   - 当检索结果缺失、结构校验失败或 `confidence < 0.70` 时，标记为低置信度\n   - 低置信度时优先回退到标准解析模板，前端展示降级提示条\n   - 不允许在低置信度状态下伪装成“高确定性解释”\n6. **用户体验要求**\n   - 讲解请求中展示 loading\n   - 错误时允许 retry\n   - 降级时保留 `Continue To Writing` 等后续路径，不阻塞主流程\n\n#### 本地模型策略（Qwen 4B 路线）\n1. 本地模型优先考虑 `Qwen 4B` 路线，用于：\n   - 阅读理解问答题关键点判断\n   - 错误答案分析\n   - 结构化解释生成\n   - 相似题解法建议\n2. MVP 初期不做完整大训练，优先采用：\n   - prompt engineering\n   - few-shot\n   - RAG\n   - badcase 回流\n3. 当积累足够样本后，再考虑小规模 LoRA / SFT，训练目标优先是：\n   - 错因分类\n   - 解释风格统一\n   - 问答题关键点判定\n   - 学习建议格式统一\n4. 选择题判分优先规则引擎，本地模型负责解释；问答题和关键点覆盖由本地模型负责。\n\n#### Prompt 示例模板\n\n```yaml\ntask_type: writing_score\nprompt_version: writing_score_v1.0\nsystem_rules:\n  - 你是CET写作评分助手，不是代写助手\n  - 输出必须符合JSON Schema\n  - 若证据不足，标记review_required而不是伪造确定结论\nrequired_output:\n  - score_band\n  - dimensions\n  - strengths\n  - issues\n  - revision_suggestions\n  - confidence\n```\n\n### 5.3 数据模型与系统设计\n\n#### 系统边界与技术选型\n\n| 层 | 推荐方案 | 说明 |\n|----|---------|------|\n| Web API | Python 3.11 + FastAPI + Pydantic v2 | 接口契约清晰、开发效率高 |\n| ORM / DB | SQLAlchemy 2.0 + PostgreSQL 16 | 适合审计、统计、状态流转 |\n| Cache / Queue | Redis 7 | 缓存、限流、队列状态共用 |\n| Async Job | Celery 或 RQ Worker | 处理评分、周报总结、评测构建 |\n| Object Storage | S3/OSS 兼容对象存储 | 保存作文原文、导出文件 |\n| Vector Store | `pgvector` on PostgreSQL | MVP 降低复杂度，先不拆独立向量库 |\n| Observability | Prometheus + Grafana + structured logs | 看延迟、成功率、成本、低置信度 |\n\n#### 题库来源与合法性策略\n1. MVP 阶段不爬取商业题库网站，不直接搬运受版权保护的整卷题库。\n2. 首批题库来源限定为：\n   - 官方或公开可合法使用的 CET 样题\n   - 自建训练题\n   - 基于合法公开阅读材料二次加工生成的训练题\n3. 题库扩充优先顺序：\n   - 合法公开样题结构化整理\n   - 自建 passage + 题目\n   - 模型辅助生成干扰项、问答题和解析\n4. 题库表必须记录：\n   - `source_name`\n   - `license_status`\n   - `question_subtype`\n   - `reference_answer`\n   - `key_points_json`\n5. 任何外部题源进入训练或生产前，必须先过版权与可用性检查。\n\n#### Mermaid ER 图\n\n```mermaid\nerDiagram\n    USERS ||--o{ USER_EXAM_PROFILES : has\n    USERS ||--o{ QUESTION_ATTEMPTS : submits\n    USERS ||--o{ WRITING_SUBMISSIONS : submits\n    USERS ||--o{ LEARNING_PLANS : owns\n    USERS ||--o{ AI_INTERACTIONS : triggers\n    USERS ||--o{ FEEDBACK_ITEMS : creates\n    QUESTIONS ||--o{ QUESTION_ATTEMPTS : answered_by\n    QUESTION_ATTEMPTS ||--|| MISTAKE_BOOKS : creates\n    WRITING_SUBMISSIONS ||--o{ ASSESSMENT_RESULTS : scored_as\n    ASSESSMENT_RESULTS ||--o{ FEEDBACK_ITEMS : challenged_by\n```\n\n#### 核心实体\n\n| 表 | 关键字段 | 说明 |\n|----|---------|------|\n| `users` | `id, tenant_id, email, password_hash, role, status` | 登录与身份边界 |\n| `user_exam_profiles` | `user_id, exam_type, target_score, exam_date, daily_minutes` | 用户目标与学习节奏 |\n| `questions` | `exam_type, question_type, stem, answer_key, difficulty` | 题库主数据 |\n| `question_attempts` | `user_id, question_id, user_answer, is_correct, mistake_tag` | 客观题作答与错因 |\n| `mistake_books` | `question_attempt_id, retry_status` | 错题沉淀 |\n| `learning_plans` | `user_id, plan_version, status, plan_json` | 学习计划版本 |\n| `writing_submissions` | `user_id, prompt_id, submission_text_ref, source` | 作文/翻译提交 |\n| `assessment_results` | `submission_id, status, score_band, confidence, result_json, result_version` | 评分状态与结果 |\n| `ai_interactions` | `task_type, prompt_version, model_route, confidence, latency_ms` | AI 审计与评测追踪 |\n| `feedback_items` | `target_type, target_id, feedback_type, comment` | 用户纠错反馈 |\n| `audit_logs` | `actor_id, action_type, target_type, metadata_json` | 运维与合规审计 |\n\n#### 评分状态机\n\n```mermaid\nstateDiagram-v2\n    [*] --> queued\n    queued --> running\n    running --> completed\n    running --> review_required\n    running --> failed\n    running --> expired\n    review_required --> completed\n    review_required --> failed\n```\n\n#### 关键设计要求\n1. `learning_plans` 对 `status = active` 建部分唯一约束。\n2. `assessment_results` 以 `submission_id + result_version` 防止旧任务覆盖新结果。\n3. 写作原文优先存对象存储引用；数据库保留受控摘要或短文本版本。\n4. `ai_interactions` 必须可追到 prompt 版本、模型路由、检索版本和低置信度原因。\n5. 学生所有查询必须带 `user_id = current_user.id`；教师和管理员查询学校数据时必须带 `tenant_id` 过滤。\n\n#### 关键 API 契约\n<a id=\"sec-5-3-api\"></a>\n\n| API | 作用 | 请求关键字段 | 响应关键字段 |\n|-----|------|-------------|-------------|\n| `POST /api/v1/auth/register` | 注册 | `email,password` | `user_id,access_token` |\n| `GET /api/v1/auth/me` | 获取当前用户 | 无 | `user_id,role,tenant_id,profile_completed` |\n| `PUT /api/v1/profile/goal` | 保存目标 | `exam_type,target_score,exam_date,daily_minutes` | `profile_id,updated_at` |\n| `POST /api/v1/learning-plans/generate` | 生成计划 | `exam_type,daily_minutes,weakness_tags` | `plan_id,status,weeks` |\n| `GET /api/v1/questions` | 查题 | `exam_type,question_type,difficulty,page` | `items,total` |\n| `POST /api/v1/question-attempts` | 提交客观题 | `question_id,user_answer,elapsed_seconds` | `attempt_id,is_correct,mistake_tag` |\n| `POST /api/v1/ai/explanations` | 错题讲解 | `attempt_id,question_id,mode,follow_up_question` | `summary,steps,mistake_analysis,next_action,confidence` |\n| `POST /api/v1/assessments/writing` | 提交评分 | `prompt_id,submission_text,idempotency_key` | `assessment_id,status` |\n| `GET /api/v1/assessments/{id}` | 查询评分 | path id | `status,score_band,dimensions,needs_review` |\n| `POST /api/v1/feedback/ai-output` | 反馈 badcase | `target_type,target_id,feedback_type,comment` | `feedback_id,status` |\n| `GET /api/v1/dashboard/weekly-summary` | 周报 | 周范围 | `completion_rate,accuracy_trend,weakness_tags,ai_summary` |\n\n---\n\n<a id=\"sec-6\"></a>\n## 6. 非功能性需求\n\n### 6.1 性能指标\n\n| 场景 | 指标 | 目标 |\n|------|------|------|\n| 登录/基础接口 | P75 | `< 800ms` |\n| 查题接口 | P75 | `< 1.2s` |\n| Practice 内联 AI 解释 | P75 | `< 3s` |\n| 同步评分 | P75 | `< 5s` |\n| 异步评分完成 | P95 | `< 60s` |\n| 周报基础统计 | P75 | `< 2s` |\n\n### 6.2 安全与合规\n1. 全站 HTTPS。\n2. 密码使用 Argon2 或 bcrypt。\n3. 所有关键写入接口具备限流与幂等设计。\n4. 学生作文、翻译、反馈文本默认视为敏感教育数据。\n5. 日志中不得输出原文作文、密码、Token、完整身份信息。\n6. 为未来学校采购保留租户隔离和审计导出能力。\n7. 学术诚信策略必须落在 Prompt、Safety 规则和前端提示三处，而不是只靠一处文案。\n\n### 6.3 可观测性\n1. 所有请求生成 `trace_id` 并写入响应头。\n2. AI 调用记录 `task_type, model_route, prompt_version, latency_ms, confidence, cost_estimate`。\n3. 告警至少覆盖：\n   - 评分失败率飙升\n   - 结构化输出失败率飙升\n   - 单请求成本异常上升\n   - 第三方模型不可用\n   - Redis 队列积压\n4. 必须保留 badcase 查询和回放能力。\n5. 前端页面级监控至少覆盖：\n   - 登录成功/失败\n   - 目标设置保存成功/失败\n   - 计划生成成功/失败\n   - 作答提交成功/失败\n   - Practice 内联 AI 解释成功/降级/失败\n   - 写作评分提交成功/结果查询成功/复核提示\n   - 反馈纠错提交成功/失败\n\n### 6.4 题库来源与合法性策略\n1. **合法公开样题**：优先使用教育部、国家英语考试委员会、各地高校公开发布的近年真题/样题，按源头编号、发布时间记录引用，确保可追溯合法性。\n2. **自建题与教师审核**：由教材+教师团队根据官方评分标准拆解题型，自建题库并附带标准解析，避免直接复制其他机构的培训题，所有自建题都需经过命题/复审流程。\n3. **模型生成补充**：在已有合法素材基础上使用 LLM 生成变体（通过 prompt 明确“基于已授权题型结构创作”，并保持比例<30%），生成内容在上线前需人审且不带商业题库版权特征。\n4. **严格禁止爬取商业题库**：产品设计明确禁止自动爬取或在未授权协议下采集其他商业题库内容，所有接入的第三方内容都需签署数据使用授权或使用公开样题集。\n\n### 6.5 本地模型策略\n1. **Qwen 4B 路线适配**：Qwen 4B 的 4B 参数量在学生端/学校端的本地部署和私有化托管场景里提供了良好的语义理解与推理能力，同时延迟与成本可控，适合作为 Practice 内联解释、作文/翻译评分的基础模型。\n2. **先用 few-shot + RAG + LoRA**：上线初期不做大规模 fine-tune，而是在 Qwen 4B 上结合 few-shot 示例模板、RAG 检索上下文（题目解析、rubric、做题历史）以及 LoRA 微调（针对于少量目标题型的扣分点调整），以最小投入快速迭代出高置信度结构化输出。\n3. **模型训练与升级节奏**：任何训练/微调必须先在离线评测集做回归验证，再灰度，暂不计划自研大模型；后续若需要扩展，可考虑从 LoRA/QLoRA 扩展到混合专家或更大模型，但必须同步成本与审计链路。\n\n---\n\n<a id=\"sec-7\"></a>\n## 7. 评估系统\n\n### 7.1 评估维度框架\n\n```mermaid\nflowchart TD\n    A[AI能力评估] --> B[任务正确性]\n    A --> C[结构完整性]\n    A --> D[用户可用性]\n    A --> E[系统稳定性]\n    A --> F[成本与风险]\n\n    B --> B1[评分偏差]\n    B --> B2[讲解准确性]\n    C --> C1[JSON Schema 合规]\n    C --> C2[字段缺失率]\n    D --> D1[建议可执行性]\n    D --> D2[用户纠错率]\n    E --> E1[成功率]\n    E --> E2[低置信度率]\n    F --> F1[单次成本]\n    F --> F2[审核拦截率]\n```\n\n### 7.2 评估指标表\n\n| 任务 | 指标 | 说明 | 上线门槛 |\n|------|------|------|---------|\n| 写作评分 | MAE | 与人工参考分偏差 | `<= 1.0` |\n| 写作评分 | 维度完整率 | content/structure/grammar/vocab | `>= 99%` |\n| 讲解 | 正确性 rubric | 专家或标注员评分 | `>= 4.2 / 5` |\n| 讲解 | 结构完整率 | `summary/steps/mistake_analysis/next_action` | `>= 99%` |\n| 系统 | 成功率 | 非 5xx / 非结构失败比例 | `>= 99%` |\n| 系统 | 低置信度率 | 太低说明模型不稳，太高说明规则过松 | `5% - 20%` |\n| 用户 | 纠错率 | 被用户标记有问题比例 | 持续下降 |\n| 成本 | 单请求成本 | 按任务预算 | 不超预算 |\n\n### 7.3 评估测试集\n1. **讲解测试集**：覆盖常见题型、常见错误、追问场景。\n2. **写作评分测试集**：高分、中分、低分、跑题、语法错误密集、模板化作文。\n3. **翻译评分测试集**：忠实度、语法、词汇、结构多样性。\n4. **用户纠错回放集**：来自真实用户但经脱敏处理的 badcase。\n5. **对抗测试集**：越权提问、代写请求、空文本、超长文本、格式破坏输出。\n\n### 7.4 badcase 分析与迭代闭环\n\n```mermaid\nflowchart LR\n    A[线上异常 / 用户纠错] --> B[badcase收集]\n    B --> C[分类归因]\n    C --> D[规则问题]\n    C --> E[Prompt问题]\n    C --> F[检索问题]\n    C --> G[模型问题]\n    D --> H[修复与回归]\n    E --> H\n    F --> H\n    G --> H\n    H --> I[离线评测]\n    I --> J[灰度发布]\n    J --> K[线上观察]\n    K --> A\n```\n\n#### 闭环要求\n1. 每条用户纠错反馈必须可追溯到 `task_type + prompt_version + model_route + trace_id`。\n2. badcase 至少分为：评分偏差、解释错误、结构失败、安全问题、成本异常。\n3. 每次模型/Prompt 更新前，必须抽取上一轮高频 badcase 做回归。\n4. 线上 badcase 观察周期默认 `3 - 7 天`，不允许“改了就全量”。\n\n---\n\n<a id=\"sec-8\"></a>\n## 8. UI 原型与交互说明\n\n### 8.1 原型范围与版本\n- 当前原型范围：学生端 MVP\n- 原型来源：本地高保真 Web 原型 / 后续可同步进 Figma\n- 当前版本：`ui-prototype-v0.1`\n- 设计基线：以 [3.5 学生端 MVP 主流程](#sec-3-5) 和 [4.2 需求项 -> 页面ID 映射矩阵](#sec-4-2) 为准\n\n### 8.2 全局交互约定\n- 登录后进入目标设置或学习计划页\n- 未登录访问受保护页面时跳转登录页\n- 所有页面必须定义 `loading / error / degraded / empty` 四类状态\n- 关键写入操作按钮在提交中禁用，避免重复点击\n- AI 相关结果页必须显式展示置信度或降级提示\n\n### 8.3 页面级交互说明\n<a id=\"sec-8-3\"></a>\n\n| 页面ID | 页面名称 | 状态 | 截图 |\n|---|---|---|---|\n| P01 | 登录 / 注册 | 已补图 | `./assets/ui/P01-login.png` |\n| P02 | 目标设置 | 已补图 | `./assets/ui/P02-goal-setup.png` |\n| P03 | 学习计划总览 | 已补图 | `./assets/ui/P03-study-plan.png` |\n| P04 | 练习页 | 已补图 | `./assets/ui/P04-practice-result.png` |\n| P05 | Practice 内联 AI 解释（独立页调试/备用入口） | 已补图 | `./assets/ui/P05-explanations.png` |\n| P06 | 写作提交页 | 已补图 | `./assets/ui/P06-writing-submit.png` |\n| P07 | 评分结果页 | 已补图 | `./assets/ui/P07-assessment-result.png` |\n| P08 | 周报页 | 已补图 | `./assets/ui/P08-weekly-dashboard.png` |\n| P09 | 反馈纠错弹窗/表单 | 已补图 | `./assets/ui/P09-feedback.png` |\n\n#### P01 登录 / 注册\n- 页面目标：让学生进入系统并建立登录态。\n- 入口与前置条件：公开入口，无需登录。\n- 截图：\n\n![P01 登录页](./assets/ui/P01-login.png)\n\n| 按钮 / 区域 | 功能 |\n|---|---|\n| `Email` 输入框 | 输入账号邮箱 |\n| `Password` 输入框 | 输入登录密码 |\n| `Sign in` 按钮 | 调用 `/api/v1/auth/login`，成功后拉取 `/auth/me`，进入目标设置页 |\n| `Authenticating` loading 卡片 | 登录提交中展示反馈 |\n| 错误卡片 | 登录失败时展示错误信息 |\n\n#### P02 目标设置\n- 页面目标：采集考试类型、目标分、考试日期和日学习时长。\n- 入口与前置条件：登录后首次进入，或从导航手动进入。\n- 截图：\n\n![P02 目标设置](./assets/ui/P02-goal-setup.png)\n\n| 按钮 / 区域 | 功能 |\n|---|---|\n| `Exam Type` 下拉框 | 选择 CET-4 或 CET-6 |\n| `Target Score` 输入框 | 设置目标分 |\n| `Exam Date` 日期框 | 设置考试日期 |\n| `Daily Minutes` 输入框 | 设置日学习时长 |\n| `Save Goal` 按钮 | 调用 `/api/v1/profile/goal` 保存目标并跳转学习计划页 |\n| 成功提示 `Saved at` | 展示最近保存时间 |\n\n#### P03 学习计划总览\n- 页面目标：展示当前 4 周学习计划，并引导进入练习页。\n- 入口与前置条件：已设置目标。\n- 截图：\n\n![P03 学习计划](./assets/ui/P03-study-plan.png)\n\n| 按钮 / 区域 | 功能 |\n|---|---|\n| `Regenerate Plan` 按钮 | 调用 `/learning-plans/generate` 重新生成计划 |\n| `Go To Practice` 按钮 | 跳转练习页 |\n| 周计划卡片 | 展示每周 focus 和任务拆解 |\n| loading / error / empty 状态 | 处理计划未生成、加载失败等异常 |\n\n#### P04 练习页\n- 页面目标：完成客观题作答，并把结果导向 Practice 内联 AI 解释。\n- 入口与前置条件：已有学习计划或从导航进入。\n- 截图：\n\n![P04 练习页](./assets/ui/P04-practice-result.png)\n\n| 按钮 / 区域 | 功能 |\n|---|---|\n| `Refresh Questions` 按钮 | 调用 `/questions` 刷新题目 |\n| 选项单选按钮 | 选择答案 |\n| `Submit Answer` 按钮 | 调用 `/question-attempts` 提交作答 |\n| `Attempt Result` 区块 | 展示正误、标准答案、错因标签、是否加入错题本 |\n| `Ask For Explanation` 按钮 | 触发 Practice 内联 AI 解释（优先在当前页展示结构化解释，低置信度或调试时提示进入独立页）并携带 `attemptId/questionId` |\n\n#### P05 Practice 内联 AI 解释（独立页调试/备用入口）\n- 页面目标：在练习页内联展现结构化解释流，能在用户当下题目上下文立即看到 `summary/steps/mistake_analysis/next_action`，同时保留独立的辅助页用于手动定位 `attemptId`、`questionId` 或调试异常讲解。\n- 入口与前置条件：来自练习页自动带入 `attemptId/questionId`，低置信度或开发/QA 需要时可直接跳转独立页展开。\n- 截图：\n\n![P05 AI讲解页](./assets/ui/P05-explanations.png)\n\n| 按钮 / 区域 | 功能 |\n|---|---|\n| `Attempt ID` 输入框 | 调试场景下指定要解释的作答记录（inline 请求由练习页自动传入） |\n| `Question ID` 输入框 | 手动指定题目 ID 或校验上下文 |\n| `Follow-up Question` 文本框 | 填写追问（同 Practice 内联行为） |\n| `Generate Explanation` 按钮 | 调用 `/ai/explanations` 获取结构化解释 |\n| `Explanation Result` 区块 | 展示 `summary / steps / mistake_analysis / next_action`，内联与独立页共用相同结构 |\n| 降级提示条 | 当 `degraded=true` 时展示 fallback 提示并建议返回 Practice 页面查看简化版本 |\n| `Submit Feedback` 按钮 | 提交当前讲解问题进入 badcase 闭环 |\n| `Continue To Writing` 按钮 | 跳转写作提交页 |\n\n#### P06 写作提交页\n- 页面目标：提交作文/翻译内容进入评分。\n- 入口与前置条件：登录状态下可随时进入。\n- 截图：\n\n![P06 写作提交页](./assets/ui/P06-writing-submit.png)\n\n| 按钮 / 区域 | 功能 |\n|---|---|\n| `Prompt ID` 输入框 | 指定题目 ID |\n| `Submission Text` 文本域 | 输入作文/翻译内容 |\n| `Submit for Scoring` 按钮 | 调用 `/assessments/writing` 提交评分任务 |\n| 错误卡片 | 提交失败时展示错误 |\n\n#### P07 评分结果页\n- 页面目标：展示结构化评分结果，并引导去周报页。\n- 入口与前置条件：写作提交成功后自动跳转。\n- 截图：\n\n![P07 评分结果页](./assets/ui/P07-assessment-result.png)\n\n| 按钮 / 区域 | 功能 |\n|---|---|\n| `Refresh` 按钮 | 调用 `/assessments/{assessment_id}` 重新拉取结果 |\n| `Status` 标签 | 显示当前评分状态 |\n| `Review Required` 标签 | 低置信度或需人工复核时展示 |\n| 维度分卡片 | 展示 `content / structure / grammar / vocab` |\n| `Issues` 区块 | 展示主要问题 |\n| `Revision Suggestions` 区块 | 展示改写建议 |\n| `Submit Feedback` 按钮 | 提交评分纠错反馈 |\n| `View Weekly Dashboard` 按钮 | 跳转周报页 |\n\n#### P08 周报页\n- 页面目标：展示一周学习复盘与 AI 总结。\n- 入口与前置条件：登录后可查看。\n- 截图：\n\n![P08 周报页](./assets/ui/P08-weekly-dashboard.png)\n\n| 按钮 / 区域 | 功能 |\n|---|---|\n| `Refresh` 按钮 | 调用 `/dashboard/weekly-summary` 刷新周报 |\n| 指标卡片 | 展示完成任务数、完成率、正确率趋势 |\n| `Weakness Tags` 区块 | 展示薄弱点标签 |\n| AI Summary 区块 | 展示 AI 周总结 |\n| 降级提示条 | AI 总结失败但基础统计仍可用时提示 |\n\n#### P09 反馈纠错弹窗 / 表单\n- 页面目标：让学生对 Practice 内联 AI 解释（或调试页）和评分结果发起纠错反馈，进入 badcase 闭环。\n- 入口与前置条件：从 Practice 解释区域、独立调试页或评分结果页点击 `反馈 / 有问题` 按钮进入。\n- 截图：\n\n![P09 反馈纠错](./assets/ui/P09-feedback.png)\n\n| 按钮 / 区域 | 功能 |\n|---|---|\n| `反馈类型` 下拉框 | 选择 `incorrect_score / wrong_explanation / unsafe_output / other` |\n| `Comment` 文本域 | 输入纠错原因和补充说明 |\n| `Submit Feedback` 按钮 | 调用 `/feedback/ai-output` 提交 badcase |\n| `Cancel` 按钮 | 关闭弹窗/返回上一页 |\n| `Success` 提示 | 提交成功后告知已进入复核队列 |\n| `Error` 提示 | 提交失败时允许重试 |\n\n### 8.4 关键跨页状态流\n- 写作评分：提交 -> 处理中/已提交 -> 完成 / 复核 / 失败\n- 练习讲解：作答结果 -> 请求讲解 -> 讲解成功 / 降级讲解 / 错误重试\n- 周报：基础统计必达 -> AI 总结可降级\n\n### 8.5 P10 系统状态与异常态总览\n\n| 状态ID | 状态名称 | 触发场景 | 用户看到什么 | 处理动作 |\n|---|---|---|---|---|\n| S01 | Loading | 登录、查题、讲解、评分、周报加载中 | loading 卡片 / 按钮禁用 | 防重复点击 |\n| S02 | Empty | 无计划、无题目、无周报数据 | 空状态卡片 + 引导文案 | 提供返回入口 |\n| S03 | Error | 网络失败、接口返回 4xx/5xx | 错误卡片 + retry | 可重试 |\n| S04 | Degraded | AI 回退、AI 总结降级、讲解低置信度 | 降级提示条 | 保留主链路继续使用 |\n| S05 | Unauthorized | Token 失效、未登录访问受保护页 | 跳转登录页 | 清理登录态 |\n\n---\n\n<a id=\"sec-9\"></a>\n## 9. 页面截图回写模板\n\n### 9.1 使用规则\n- 每张截图与一个页面ID绑定\n- 截图文件名建议：`Pxx-page-name-v0.1.png`\n- 每张图下必须附按钮/区域说明表\n\n### 9.2 页面说明模板\n<a id=\"sec-9-2\"></a>\n\n```markdown\n#### [页面ID] 页面名称\n- 页面目标：\n- 入口与前置条件：\n- 关键按钮：\n- 按钮行为：\n- 异常态：\n- 截图：\n- 对应需求/API：\n- 待确认项：\n```\n\n### 9.3 回写进度看板\n\n| 页面ID | 页面名称 | 负责人 | 状态 | 更新时间 |\n|---|---|---|---|---|\n| P01 | 登录 / 注册 | Codex | 已完成 | 2026-04-02 |\n| P02 | 目标设置 | Codex | 已完成 | 2026-04-02 |\n| P03 | 学习计划总览 | Codex | 已完成 | 2026-04-02 |\n| P04 | 练习页 | Codex | 已完成 | 2026-04-02 |\n| P05 | Practice 内联 AI 解释（独立页调试/备用入口） | Codex | 已完成 | 2026-04-02 |\n| P06 | 写作提交页 | Codex | 已完成 | 2026-04-02 |\n| P07 | 评分结果页 | Codex | 已完成 | 2026-04-02 |\n| P08 | 周报页 | Codex | 已完成 | 2026-04-02 |\n| P09 | 反馈纠错弹窗/表单 | Codex | 已完成 | 2026-04-02 |\n\n### 9.4 本轮 PRD 补完记录（2026-04-02）\n- 补了可点击目录和阅读导航\n- 补了学生端 UI 原型章节\n- 回写了 8 张真实页面截图\n- 补了 `P09 反馈纠错` 页说明\n- 补了 `P10 系统状态与异常态总览`\n- 补了前端页面级可观测性要求\n\n---\n\n<a id=\"sec-10\"></a>\n## 10. 实施与上线门槛\n\n### 10.1 版本门禁\n1. 在 Web API、核心实体、评分状态机或其他关键契约未冻结前，不应进入开发冲刺，否则会引发不稳定的用户体验与退费风险。\n2. 如果评测集和回归脚本无法运行，则无法对 AI 输出质量进行验证，也不应灰度发布能力点。\n3. 当 `trace_id`/结构化日志/敏感字段脱敏机制未上线，用户出现问题时无法追溯，体验与合规风险被放大。\n4. 成本预算与告警阈值未确认时继续开放付费流量会牺牲稳定性和成本可控性，必须在门禁解锁前先完成这些观测保障。\n\n### 10.2 依赖与风险\n1. 题库解析质量不足，会先伤害讲解效果，再伤害留存。\n2. rubric 不稳定，会直接伤害评分可信度。\n3. 第三方模型配额或限流问题，会在考前高峰放大。\n4. 如果学校端隔离边界设计过晚，后续 ToB 会返工。\n\n---\n\n<a id=\"sec-11\"></a>\n## 11. 附录：最新外部参考\n\n> 以下资料用于 1.1 与 2.1 的最新背景判断，时间基准为 `2026-04-01`。\n\n1. 教育部：《教育强国建设规划纲要（2024—2035年）》，`2025-01-19`  \n   https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202501/t20250119_1176193.html\n2. 教育部：国家教育数字化战略行动 2025 年部署会，`2025-03-28`  \n   https://www.moe.gov.cn/jyb_zzjg/huodong/202503/t20250328_1185222.html\n3. 教育部：《中国智慧教育白皮书》和启动国家教育数字化战略行动 2.0，`2025-05-16`  \n   https://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/2025/2025_zt06/cgfb/202505/t20250507_1189603.html\n4. 教育部：国家教育数字化战略行动 2026 年部署会，`2026-03-31`  \n   https://www.moe.gov.cn/jyb_zzjg/huodong/202603/t20260331_1432621.html\n5. 中国教育考试网：2026 年上半年全国大学英语四、六级考试报名工作启动，`2026-03-06`  \n   https://cet.neea.edu.cn/html1/report/2603/2-1.htm\n6. 有道智云 AI 开放平台英文作文批改能力文档  \n   https://ai.youdao.com/DOCSIRMA/html/learn/api/yyzwpgwbsrgjb/index.html\n7. 批改网官网  \n   https://www.pigai.org/\n8. 扇贝官方产品介绍  \n   https://web.shanbay.com/company/jieshao\n9. 百词斩官网  \n   https://www.baicizhan.com/\n"</script>
+  <script>
+    async function render() {
+      const mdSource = JSON.parse(document.getElementById("md-source").textContent);
+      marked.setOptions({ gfm: true, breaks: false });
+      const html = marked.parse(mdSource);
+      const content = document.getElementById("content");
+      content.innerHTML = html;
+
+      document.querySelectorAll("pre code.language-mermaid").forEach((block) => {
+        const pre = block.parentElement;
+        const div = document.createElement("div");
+        div.className = "mermaid";
+        div.textContent = block.textContent;
+        pre.replaceWith(div);
+      });
+
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: "neutral",
+        securityLevel: "loose",
+        fontFamily: "Segoe UI, PingFang SC, Microsoft YaHei, sans-serif"
+      });
+
+      const mermaidNodes = document.querySelectorAll(".mermaid");
+      if (mermaidNodes.length) {
+        await mermaid.run({ nodes: mermaidNodes });
+      }
+
+      window.__PRD_READY__ = true;
+      document.title = "cet46-ai-learning-prd";
+    }
+
+    render().catch((err) => {
+      const pre = document.createElement("pre");
+      pre.textContent = String(err && err.stack ? err.stack : err);
+      document.body.appendChild(pre);
+      window.__PRD_READY__ = true;
+    });
+  </script>
+</body>
+</html>
